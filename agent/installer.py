@@ -1,6 +1,13 @@
 import subprocess
+from time import sleep
+
 
 def install_tool(tool_id):
+    """
+    Installs a single tool using winget.
+    Handles already-installed cases gracefully.
+    """
+
     command = [
         "winget", "install",
         "--id", tool_id,
@@ -15,7 +22,7 @@ def install_tool(tool_id):
         text=True
     )
 
-    output = result.stdout.lower() + result.stderr.lower()
+    output = (result.stdout + result.stderr).lower()
 
     already_installed = (
         "already installed" in output or
@@ -23,7 +30,7 @@ def install_tool(tool_id):
         "no newer package versions" in output
     )
 
-    success = result.returncode == 0 or already_installed
+    success = (result.returncode == 0) or already_installed
 
     return {
         "tool": tool_id,
@@ -32,3 +39,21 @@ def install_tool(tool_id):
         "stdout": result.stdout,
         "stderr": result.stderr
     }
+
+
+def install_multiple_tools(tool_ids):
+    """
+    Installs multiple tools sequentially.
+    Returns result per tool.
+    """
+
+    results = []
+
+    for tool_id in tool_ids:
+        result = install_tool(tool_id)
+        results.append(result)
+
+        # Small delay to avoid winget conflicts
+        sleep(2)
+
+    return results

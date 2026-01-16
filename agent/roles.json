@@ -1,0 +1,11 @@
+{
+  "data_analyst": {
+    "name": "Data Analyst",
+    "tools": [
+      "Git.Git",
+      "Python.Python.3.12",
+      "Microsoft.VisualStudioCode",
+      "PostgreSQL.PostgreSQL"
+    ]
+  }
+}
