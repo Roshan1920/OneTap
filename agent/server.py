@@ -1,15 +1,15 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import json
 
 from installer import install_tool, install_multiple_tools
 
 app = Flask(__name__)
-
+CORS(app)   
 
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "agent running"})
-
 
 @app.route("/install", methods=["POST"])
 def install():

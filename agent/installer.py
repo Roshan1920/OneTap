@@ -6,6 +6,7 @@ def install_tool(tool_id):
     """
     Installs a single tool using winget.
     Handles already-installed cases gracefully.
+    Returns a clean, UI-friendly response.
     """
 
     command = [
@@ -32,19 +33,26 @@ def install_tool(tool_id):
 
     success = (result.returncode == 0) or already_installed
 
+    # ✅ Clean message for UI
+    if success and already_installed:
+        message = "Already installed"
+    elif success:
+        message = "Installed successfully"
+    else:
+        message = "Installation failed or package not found"
+
     return {
         "tool": tool_id,
         "success": success,
         "already_installed": already_installed,
-        "stdout": result.stdout,
-        "stderr": result.stderr
+        "message": message
     }
 
 
 def install_multiple_tools(tool_ids):
     """
     Installs multiple tools sequentially.
-    Returns result per tool.
+    Returns clean result per tool.
     """
 
     results = []
