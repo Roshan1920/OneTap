@@ -2,7 +2,7 @@
 
 A role-based onboarding tool that automates software setup for data teams.
 
-## Current Status (Day 1)
+## Current Status 
 - Python local agent using Flask
 - REST API for installing tools
 - Automated installation via winget
