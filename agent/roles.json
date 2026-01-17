@@ -1,11 +1,38 @@
 {
   "data_analyst": {
-    "name": "Data Analyst",
     "tools": [
       "Git.Git",
       "Python.Python.3.12",
       "Microsoft.VisualStudioCode",
-      "PostgreSQL.PostgreSQL"
+      "PostgreSQL.PostgreSQL",
+      "Microsoft.PowerBI",
+      "Jupyter.Notebook",
+      "TheDocumentFoundation.LibreOffice"
+    ]
+  },
+
+  "data_scientist": {
+    "tools": [
+      "Git.Git",
+      "Python.Python.3.12",
+      "Microsoft.VisualStudioCode",
+      "Jupyter.Notebook",
+      "Anaconda.Anaconda3",
+      "PostgreSQL.PostgreSQL",
+      "Microsoft.PowerBI",
+      "Postman.Postman"
+    ]
+  },
+
+  "backend_dev": {
+    "tools": [
+      "Git.Git",
+      "Python.Python.3.12",
+      "Microsoft.VisualStudioCode",
+      "Postman.Postman",
+      "PostgreSQL.PostgreSQL",
+      "pgAdmin.pgAdmin4",
+      "Docker.DockerDesktop"
     ]
   }
 }

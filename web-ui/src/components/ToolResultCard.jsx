@@ -1,11 +1,9 @@
-const TOOL_LABELS = {
-  "Git.Git": "Git",
-  "Python.Python.3.12": "Python 3.12",
-  "Microsoft.VisualStudioCode": "VS Code",
-  "PostgreSQL.PostgreSQL": "PostgreSQL",
-};
-
 export default function ToolResultCard({ tool }) {
+  // ✅ Define displayName safely
+  const displayName = tool.tool
+    ? tool.tool.replace(/\./g, " ").replace(/([A-Z])/g, " $1").trim()
+    : "Unknown Tool";
+
   const statusColor = tool.success ? "#16a34a" : "#dc2626";
 
   return (
@@ -14,17 +12,20 @@ export default function ToolResultCard({ tool }) {
         border: "1px solid #e5e7eb",
         borderRadius: "8px",
         padding: "12px",
-        marginBottom: "12px",
+        marginBottom: "10px",
+        background: "#fafafa",
       }}
     >
-      <div style={{ fontWeight: 600 }}>
-        {TOOL_LABELS[tool.tool] || tool.tool}
-      </div>
+      {/* Tool name */}
+      <h4 style={{ margin: "0 0 4px 0", fontSize: "15px" }}>
+        {displayName}
+      </h4>
 
-      <div style={{ color: statusColor, fontSize: "14px", marginTop: "4px" }}>
+      {/* Status */}
+      <p style={{ margin: 0, color: statusColor, fontSize: "14px" }}>
         {tool.success ? "✅ " : "❌ "}
         {tool.message}
-      </div>
+      </p>
     </div>
   );
 }
